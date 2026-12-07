@@ -1,0 +1,8 @@
+#!/bin/sh
+# Bloque les pushs lancés depuis un agent IA (voir AGENTS.md).
+# Claude Code définit CLAUDECODE=1 dans les commandes qu'il exécute.
+
+if [ -n "$CLAUDECODE" ] || [ -n "$AI_AGENT" ]; then
+  echo "pre-push : les agents IA n'ont pas le droit de pousser. Pousse toi-même depuis ton terminal." >&2
+  exit 1
+fi

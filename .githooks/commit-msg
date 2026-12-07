@@ -1,0 +1,16 @@
+#!/bin/sh
+# Refuse tout commit qui attribue le travail à une IA (voir AGENTS.md).
+
+ai_pattern='claude|anthropic|openai|chatgpt|gpt-|copilot|cursor|codex|gemini|devin'
+
+if grep -iE "^(co-authored-by|signed-off-by):.*($ai_pattern)" "$1" >/dev/null \
+  || grep -iE "generated (with|by) .*($ai_pattern)" "$1" >/dev/null; then
+  echo "commit-msg : attribution à une IA interdite dans le message de commit (voir AGENTS.md)." >&2
+  exit 1
+fi
+
+author=$(git var GIT_AUTHOR_IDENT)
+if echo "$author" | grep -iE "$ai_pattern|noreply@anthropic" >/dev/null; then
+  echo "commit-msg : une IA ne peut pas être auteur d'un commit (voir AGENTS.md)." >&2
+  exit 1
+fi
