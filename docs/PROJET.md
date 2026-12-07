@@ -15,6 +15,17 @@ Site actuel : <https://urbanplus.fr/> (Tilda).
 
 Faire du site un outil commercial dont la conversion principale est la **demande de devis**, avec un effet « wow » dès l'arrivée.
 
+### Le message à faire passer
+
+**Montrer à quel point c'est pratique et facile à mettre en place.** C'est le cœur de l'argumentaire : fabriqué en atelier, livré prêt à l'emploi, posé sur plots sans fondation, installé en 1 à 2 jours, sans équipe de montage sur place. Chaque page doit rendre cette simplicité évidente, en la montrant (étapes, délais, visuels de livraison et de pose) plutôt qu'en l'affirmant.
+
+### Les priorités
+
+1. **La refonte visuelle.** C'est ce qui compte le plus : il faut créer un vrai style visuel, propre à Urban+, reconnaissable, et non un site générique de plus.
+2. **Les animations et les motions.** Transitions de pages, apparitions au défilement, micro-interactions sur les boutons et les cartes, mise en scène des visuels. Elles servent le récit (montrer la simplicité, le passage de l'atelier au terrain) et ne sont jamais gratuites. Elles respectent `prefers-reduced-motion`.
+3. **La fluidité de l'UX.** Navigation évidente, aucune saccade, chargement rapide, parcours vers le devis sans friction.
+4. **Le mobile, à ne surtout pas négliger.** Le site sera beaucoup consulté sur téléphone. On conçoit d'abord pour le mobile (mobile first) : mise en page, tailles des zones tactiles, navigation au pouce, formulaire de devis confortable sur petit écran, animations et vidéo qui restent fluides et légères sur un téléphone moyen en 4G. Chaque section est validée sur mobile avant d'être considérée comme finie.
+
 Deux publics, avec chacun son parcours :
 
 | Public | Ce qu'il cherche | Produits |
