@@ -35,40 +35,81 @@ Deux publics, avec chacun son parcours :
 
 ## Décisions prises
 
+- **Méthode : le visuel d'abord** (23 décembre 2026). On crée le visuel de chaque section directement dans le site, puis on écrit les textes et le contenu. D'ici là, les textes affichés sont provisoires.
 - **Maintenance** : le site est maintenu par le développeur uniquement. Urban+ ne touche pas au code et le contenu change rarement. → Site statique, pas de CMS ni d'interface d'administration.
 - **Pas de prix affichés.** Tout passe par la demande de devis.
 - **Visuels en placeholders** pour l'instant. Les photos et vidéos définitives seront produites plus tard à partir des vraies photos d'Urban+, retouchées et animées par IA. Règle : l'IA améliore l'environnement (lumière, ciel, mise en scène), jamais le produit lui-même, qui doit rester fidèle à ce que le client recevra.
-- **3D écartée du hero.** Un prototype de chalet 3D a été fait (voir `CURRENT_STATE.md`) mais il n'est pas assez réaliste pour un effet « wow ». Une section 3D pourra revenir plus tard, sur la fiche Cottage Nature.
+- **Photo ou vidéo dans le hero, puis construction du cottage en 3D** (22 décembre 2026, remplace la 3D dans le hero décidée le même jour). Le hero repose sur une photo ou une vidéo tournée en 4K, dont on sert des versions compressées (à confirmer sur maquette). Précision du 23 décembre 2026 : ce sera une vidéo en boucle, générée avec Gemini à partir des vraies photos (`VIDEO_HERO.md`). Une vidéo d'exemple sert de placeholder ; la définitive sera refaite plus tard. La section suivante montre un jardin vide, puis le défilement construit le cottage en 3D, pièce par pièce. Une phrase conclut, dans l'esprit de : « Vous voyez ? Ça ne prendra pas plus de temps pour l'installer chez vous. » Le passage d'une photo à la 3D, vu chez Still Form, n'est pas repris. Base de travail : `prototypes/cottage-nature-3d/`.
+- **Style visuel** (22 décembre 2026) : noir et lin pour l'instant, Google Sans, Familjen Grotesk et un peu d'Instrument Serif Italic, en-tête minimal en masque inversé, glassmorphisme réaliste, angles en squircle. Toutes les règles et valeurs sont dans `DIRECTION_ARTISTIQUE.md`.
+- **Logo** : on garde le logo actuel, retracé par nos soins en vectoriel (décidé le 22 décembre 2026). Fichiers dans `docs/identite/logo/`. Dans l'en-tête, « URBAN » est écrit en Familjen Grotesk, en majuscules, avec le plus en haut à droite. La version dessinée « lisible » et ses déclinaisons restent disponibles. Blanc sur fond sombre, noir sur fond clair, jamais coloré.
+- **Technologies de développement** (validées le 22 décembre 2026) :
+  - Astro pour les pages, générées à l'avance en HTML ;
+  - React et React Three Fiber pour la 3D et le formulaire de devis ;
+  - TypeScript, Tailwind pour le style, GSAP et Lenis pour les animations.
+  - Hébergement, envoi des devis et analytics : à décider plus tard.
 
 ## Non-objectifs
 
 - Pas d'e-commerce, pas de paiement en ligne, pas de prix.
 - Pas d'espace client ni de back-office.
 
-## Arborescence retenue
+## Structure du site
 
-```
-Accueil
-├── Hero (vidéo placeholder) + « Demander un devis »
-├── Double entrée : [Je gère un camping] [Je suis un particulier]
-├── Atouts : installé en 1–2 j · sans fondation · fabriqué à Béziers · 4 saisons
-├── Nos modèles : Cottage Nature · Campisanit 1 · Campisanit 2
-├── Comment ça marche : devis → fabrication 7–21 j → livraison → pose
-├── Réalisations (aperçu) · FAQ courte · bandeau devis
-│
-├── /professionnels      bénéfices pour les campings, viabilisation, zones premium, références
-├── /particuliers        résidence secondaire, investissement locatif, réglementation
-├── /modeles/cottage-nature
-├── /modeles/campisanit-1
-├── /modeles/campisanit-2   galerie, dimensions, équipements, plan, options, délais
-├── /realisations        galerie de projets livrés
-├── /entreprise          histoire, atelier, valeurs
-├── /faq
-├── /devis               formulaire en étapes : profil → modèle → quantité et lieu → coordonnées
-└── mentions légales · politique de confidentialité
-```
+**Décidé** (22 décembre 2026) : quatre pages. Cela remplace l'arborescence de départ et l'idée d'un site en une seule page.
+
+| Page | Adresse (proposée) | Contenu (proposé) |
+|---|---|---|
+| **Accueil** | `/` | Les sept sections ci-dessous |
+| **Pour les campings** | `/campings` | Bénéfices, Campisanit 1 et 2 en détail, Cottage Nature en location, témoignages de campings |
+| **Pour les particuliers** | `/particuliers` | Cottage Nature en détail, usages, terrain et réglementation, témoignages de particuliers |
+| **L'atelier** | `/atelier` | Béziers, l'équipe, la fabrication, les matériaux |
+
+S'y ajoutent les mentions légales, la politique de confidentialité et la page 404. Il n'y a ni page Réalisations (la section « Nos modèles » de l'accueil en tient lieu), ni page par modèle : le détail des produits va dans les pages campings et particuliers.
+
+### Sections de l'accueil
+
+| | Section | Ce que le visiteur doit se dire | Forme |
+|---|---|---|---|
+| 1 | **Hero** | « C'est beau, je veux le même » | Vidéo ou photo plein écran, titre, bouton devis |
+| 2 | **Construction en 3D** | « C'est aussi simple que ça ? » | Jardin vide, cottage qui se monte, phrase finale |
+| 3 | **Deux entrées** | « C'est fait pour moi » | Deux grandes images : camping, particulier |
+| 4 | **Vivre dedans** | « Je m'y vois » | Intérieur, terrasse, été et hiver, fiches en verre |
+| 5 | **Nos modèles** (`#modeles`) | « Il y a celui qu'il me faut » | Cottage Nature en grand, les deux Campisanit ensuite |
+| 6 | **Témoignages** | « D'autres l'ont fait » | Avis de clients, avec une photo de leur projet livré |
+| 7 | **Devis** (`#devis`) | « Je me lance » | Une phrase, le formulaire, deux ou trois questions fréquentes |
+
+Le devis est une ancre de l'accueil, pas une page. Les témoignages viennent de vrais clients, avec leur accord.
 
 Le formulaire de devis demande le profil (camping ou particulier), le modèle, la quantité, le lieu d'installation, le délai souhaité, un message et les coordonnées, pour qu'Urban+ reçoive des demandes directement exploitables.
+
+### Menu
+
+**Décidé** (22 décembre 2026), dans l'ordre :
+
+1. Nos modèles (ancre `#modeles` de l'accueil)
+2. Pour les campings
+3. Pour les particuliers
+4. L'atelier
+5. Devis (ancre `#devis` de l'accueil), pour contacter Urban+ facilement
+
+Le logo ramène à l'accueil. Proposé en plus, en petit : téléphone et e-mail.
+
+### Redirections à la mise en ligne (proposé)
+
+`/campisanit1` et `/campisanit2` vers `/campings`, `/info` vers `/atelier`.
+
+## Pages du site actuel
+
+Relevées le 22 décembre 2026 à partir du plan du site et des liens.
+
+| Adresse | Contenu |
+|---|---|
+| `/` | Accueil, avec des ancres : modules sanitaires, cottage, avantages, galerie, contact |
+| `/campisanit1` | Équipements détaillés du Campisanit 1, formulaire |
+| `/campisanit2` | Équipements détaillés du Campisanit 2, formulaire |
+| `/info` | Présentation de l'entreprise et de son fondateur, formulaire |
+
+Le Cottage Nature n'a pas de page. Les mêmes trois pages existent aussi en double sous `/page31801111.html`, `/page31801313.html` et `/page31801386.html`. À la mise en ligne, les rediriger comme les adresses principales.
 
 ## Problèmes du site actuel à corriger
 
@@ -84,5 +125,6 @@ Le formulaire de devis demande le profil (camping ou particulier), le modèle, l
 - La durée d'installation à afficher (1 jour ou 1–2 jours).
 - Les dimensions et équipements du Cottage Nature.
 - Les affirmations réglementaires (« sans permis », « sans fondation ») : à valider avant publication.
-- La liste des réalisations et des campings clients qu'on peut citer.
-- Les fichiers sources du logo (vectoriel).
+- Les témoignages de clients (campings et particuliers), avec leur accord, leur nom et une photo du projet livré.
+- Ce que le client doit faire lui-même : le site actuel annonce une « installation clé en main », mais les fiches Campisanit disent que la terrasse et les marches sont « à caler par le client », et l'évier « à poser » et « à raccorder ».
+- Le logo que nous aurons refait en vectoriel.

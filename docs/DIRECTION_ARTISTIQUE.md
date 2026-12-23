@@ -1,0 +1,204 @@
+# Direction artistique
+
+Ce document fait foi pour le style du site. Ses valeurs sont codées dans [`site/src/styles/tokens.css`](../site/src/styles/tokens.css) : quand l'un change, changer l'autre. Les sites dont il s'inspire sont dans [REFERENCES.md](REFERENCES.md).
+
+Deux niveaux :
+
+- **Décidé** : demandé ou validé par le développeur.
+- **Proposé** : valeur utilisée dans le site, à ajuster librement.
+
+Les tailles sont calculées avec 1 rem = 16 px.
+
+## L'idée
+
+Un site net et impressionnant, où le cottage fait le spectacle. Beaucoup d'espace, de très grands titres, deux couleurs, et du verre posé sur les images. Le bois apporte la seule couleur chaude.
+
+## Couleurs
+
+**Décidé, pour l'instant** : noir et lin.
+
+| Nom | Valeur | Usage |
+|---|---|---|
+| Noir | `#0E0F0F` | Fond principal, texte sur lin |
+| Lin | `#F5F1EA` | Fond des sections claires, texte sur noir |
+
+**Proposé** :
+
+- Texte secondaire : 66 % de la couleur du texte, mélangée au fond.
+- Filets et contours : 18 % de la couleur du texte, mélangée au fond.
+- Pas de couleur d'accent. Le bouton principal prend la couleur du texte : lin sur noir, noir sur lin.
+- Les sections noires et lin alternent pour rythmer la page.
+
+## Logo
+
+**Décidé** :
+
+- Dans l'en-tête : « URBAN » écrit en Familjen Grotesk, en majuscules, avec le plus en haut à droite.
+- La version avec cadre reste celle du logo actuel, retracée.
+- Blanc sur fond sombre, noir sur fond clair, jamais coloré. Dans l'en-tête, c'est le masque qui donne la couleur.
+
+Fichiers dans `identite/logo/` : `urban-plus-texte-*.svg` (en-tête, Familjen Grotesk), `urban-plus-*.svg` (avec cadre), `urban-plus-symbole-*.svg` (petites tailles). La version dessinée « lisible » et ses déclinaisons compact, ouvert et carré restent disponibles.
+
+## Polices
+
+**Décidé** : **Google Sans**, **Familjen Grotesk** et, pour l'instant, **Instrument Serif Italic**. Les trois sont libres (OFL), avec leurs fichiers et licences dans `site/src/assets/fonts/`.
+
+- **Familjen Grotesk** : les titres, sauf les deux phrases ci-dessous, le logo de l'en-tête et le mot « MENU ».
+- **Google Sans** : le texte courant et les boutons (proposé).
+- **Instrument Serif Italic** : très peu présente. Proposé : le titre du hero et la phrase qui conclut la 3D, nulle part ailleurs. Graisse 400, interlettrage 0, espace entre les mots +0,05 em. Viaoda Libre a été essayée puis écartée.
+
+Les titres ne sont pas forcément en majuscules : cela se décide au cas par cas. Par défaut, ils sont en casse normale. Le logo de l'en-tête et « MENU » sont toujours en majuscules.
+
+## Tailles de texte
+
+**Proposé.** Peu de tailles, avec un grand écart entre les titres et le reste. Les titres grandissent avec l'écran.
+
+| Rôle | Taille | Graisse | Interligne | Espacement des lettres |
+|---|---|---|---|---|
+| Grand titre (h1, h2) | de 44 à 100 px : `clamp(2.75rem, 6vw, 6.25rem)` | 500 | 1 | −4,5 % |
+| Titre du hero et phrase finale de la 3D, en Instrument Serif Italic | comme un grand titre | 400 | 1 | 0 |
+| « MENU » (« URBAN » : 20,8 px, à l'essai) | 20 px (`1.25rem`) | 600 | 1 | −2 % |
+| Liens du menu | 32 px (`2rem`) | 500 | 1,2 | −3 % |
+| Petit titre (h3) | 18 px (`1.125rem`) | 600 | 1,2 | −1 % |
+| Texte courant | 18 px (`1.125rem`) | 400 | 1,45 | normal |
+| Boutons et commandes | 16 px (`1rem`) | 550 | 1,2 | normal |
+
+- Titres courts, coupés en lignes équilibrées (`text-wrap: balance`), sur 11 à 15 caractères de large environ.
+- Le texte courant et les boutons ne sont jamais tout en majuscules.
+- Pas de petite étiquette au-dessus des titres, pas de mot mis en couleur dans un titre.
+
+## Espacements
+
+**Proposé**, à partir des mesures faites sur les sites de référence.
+
+| Rôle | Valeur |
+|---|---|
+| Haut et bas d'une section | de 96 à 160 px : `clamp(6rem, 11vw, 10rem)` |
+| Marges gauche et droite | de 20 à 60 px : `clamp(1.25rem, 4.2vw, 3.75rem)` |
+| Entre le titre d'une section et son contenu | 64 px (`4rem`) |
+| Entre les colonnes | 24 px (`1.5rem`) |
+| Entre deux blocs du hero | 32 px (`2rem`) |
+| Intérieur d'une fiche en verre | 24 à 28 px (`1.5rem` à `1.75rem`) |
+| Entre les éléments d'une fiche | 20 px (`1.25rem`) |
+| Lignes d'un tableau de caractéristiques | 20 px (`1.25rem`) en haut et en bas |
+| Intérieur d'un bouton | 16 px en hauteur, 26 px en largeur (`1rem 1.6rem`) |
+
+- Le hero occupe tout l'écran (`100svh`), une grande photo 85 % de sa hauteur, 70 % sur mobile.
+- Sous 768 px de large (`48rem`), tout passe sur une colonne.
+- Sur mobile, les grandes photos vont presque jusqu'aux bords : 12 px de marge (`0.75rem`).
+
+## Angles
+
+**Décidé** : `corner-shape: squircle`, un arrondi plus doux et continu qu'un arc de cercle. Il s'utilise toujours avec `border-radius`, qui en fixe la taille.
+
+```css
+.squircle {
+  border-radius: var(--radius);
+  corner-shape: squircle;
+}
+```
+
+**Proposé** pour les rayons :
+
+| Élément | `border-radius` |
+|---|---|
+| Grandes photos, menu, fiches du hero, cartes | 32 px (`2rem`) |
+| Fiche posée dans une photo déjà arrondie | 24 px (`1.5rem`) |
+| Boutons, barre de commandes | 20 px (`1.25rem`) |
+| Option à l'intérieur d'une barre de commandes | 16 px (`1rem`) |
+
+- Un élément placé dans un autre a toujours un rayon plus petit que son contenant.
+- Les sections pleine largeur gardent des bords droits.
+- Un navigateur qui ne connaît pas `corner-shape` affiche un arrondi classique de même rayon. C'est acceptable, rien à compenser.
+
+## En-tête
+
+**Validé, ne plus y toucher** (22 décembre 2026). La version de référence est `site/src/components/Header.astro`.
+
+- Très simple : logo en haut à gauche, « MENU » et son icône en haut à droite, rien d'autre.
+- Le logo et « MENU » doivent paraître de la même hauteur : même police, même graisse, même ligne de base. À taille égale, « MENU » semble plus grand à cause de son M large. « URBAN » est donc agrandi de 4 % (**à l'essai**). L'icône du menu a la hauteur des capitales et s'aligne dessus.
+- Au survol de « MENU », les quatre carrés forment une croix et le menu s'affiche. L'ouverture au survol se fera plus tard ; pour l'instant, le menu s'ouvre au clic. Il faudra garder le clic et le clavier, car il n'y a pas de survol au doigt.
+- C'est un **masque qui inverse les couleurs**, pixel par pixel, comme chez [Still Form](https://stillform.homes/). Quand la limite entre deux sections passe derrière le logo, elle le coupe en deux couleurs. Ce n'est pas un changement de couleur par section.
+
+```css
+.header {
+  position: fixed;
+  mix-blend-mode: difference;
+  color: #fff;
+}
+```
+
+Le logo et le texte doivent être en blanc pur : c'est ce qui donne l'inverse exact.
+
+Taille de « MENU » : 20 px ; du logo : 20,8 px, à l'essai. Contenu du menu : voir `PROJET.md`. **Proposé** : le bouton ouvre un panneau de verre en haut à droite, avec les cinq liens.
+
+**À surveiller** : sur les tons moyens d'une photo (feuillages, ciel gris), l'inverse est lui aussi un ton moyen et le logo se lit mal. Choisir des images nettement claires ou sombres en haut, ou y ajouter un léger dégradé.
+
+## Glassmorphisme
+
+**Décidé** : un vrai effet de verre, **pas un simple flou**. L'image reste visible derrière.
+
+**Proposé**, ce qui fait le verre (`site/src/styles/glass.css` et `site/src/scripts/glass-lens.ts`) :
+
+1. **Déformation** : sur 34 px le long des bords, l'image se courbe comme à travers une lentille, avec un décalage maximal de 46 px.
+2. **Flou très léger** : 2,5 px, juste assez pour lire le texte.
+3. **Couleurs ravivées** : saturation à 135 %.
+4. **Teinte noire** à 36 %, avec un voile de lumière en diagonale. 66 % pour une commande qui peut passer au-dessus d'un fond clair.
+5. **Arêtes** : une ligne claire en haut à gauche, un reflet plus faible en bas à droite.
+6. **Ombre portée** douce, pour détacher la plaque de l'image.
+
+Où l'utiliser :
+
+- **Oui** : menu, fiches et commandes posés sur une photo, une vidéo ou la 3D.
+- **Non** : sur un fond uni, où l'effet ne se voit pas, ni sur le bouton principal, qui reste plein.
+
+Contraintes techniques :
+
+- La déformation (`backdrop-filter` avec un filtre SVG) ne marche que dans les navigateurs Chromium, comme Chrome et Edge. Ailleurs, le verre garde un flou de 9 px, ses arêtes et son ombre. Safari et Firefox restent à tester.
+- Avec le réglage système « réduire la transparence », le verre devient un fond noir plein.
+- L'effet coûte du calcul : peu de plaques visibles en même temps, et un essai sur de vrais téléphones est nécessaire.
+
+## Icône du menu
+
+**Validé** : quatre petits carrés qui se rejoignent en croix au survol, en 0,5 s. Code dans `site/src/components/MenuIcon.astro`.
+
+## Pictos et cotes
+
+**Décidé** : pas de famille de pictos. Deux essais ont été écartés : des pictos tous faits de quatre carrés, puis huit pictos au trait.
+
+**À garder pour plus tard** : l'idée des **cotes**, ces lignes de mesure fermées par deux petits traits, comme sur un plan d'architecte. Elles se tracent quand l'élément apparaît. Dessin de départ : [identite/cotes.svg](identite/cotes.svg).
+
+Pistes d'utilisation, à discuter :
+
+- afficher la longueur, la largeur et la hauteur autour du cottage en 3D ;
+- présenter les dimensions des modèles sur les pages campings et particuliers ;
+- marquer l'avancement dans la section de construction.
+
+Les cotes affichées devront être les vraies dimensions, à obtenir d'Urban+.
+
+## Hero et section 3D
+
+**Orientation du développeur**, à confirmer sur maquette :
+
+- **Hero** : une vidéo en boucle, en plein écran, générée avec Gemini à partir des vraies photos. Plan : [VIDEO_HERO.md](VIDEO_HERO.md).
+- **Section 3D** ensuite, au défilement : un jardin vide, puis le cottage se construit pièce par pièce.
+- Elle se termine par une phrase dans l'esprit de : « Vous voyez ? Ça ne prendra pas plus de temps pour l'installer chez vous. » Formulation à accorder avec le délai réel de pose.
+- On ne reprend pas la photo qui se transforme en 3D, vue chez Still Form.
+
+**Proposé** : le grand titre en bas à gauche, une fiche de verre avec le bouton de devis en bas à droite, et un dégradé noir sous le titre pour qu'il reste lisible.
+
+## Images
+
+**Décidé** : l'IA peut améliorer la lumière, le ciel et le décor, jamais le produit. Le hero du site utilise la vidéo d'exemple (`VIDEO_HERO.md`).
+
+## Accessibilité
+
+- Contour visible sur l'élément actif au clavier : 2 px, à 4 px de distance.
+- Réglage « réduire les animations » respecté : pas de défilement animé, et une version calme de la section 3D.
+- Contrastes calculés : 17,1 pour 1 entre noir et lin ; pour le texte secondaire, 7,7 sur noir et 5,9 sur lin. Le minimum recommandé est de 4,5.
+- Texte lisible sur le verre, même quand l'image derrière est claire.
+
+## Reste à définir
+
+- Les formulaires, les états des boutons (survol, appui, désactivé) et les messages d'erreur.
+- Le langage d'animation : durées, courbes, transitions entre les pages.
