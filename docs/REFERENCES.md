@@ -43,6 +43,56 @@ Elle reste fixée à l'écran pendant environ dix hauteurs de défilement (Three
 | [Base Habitation](https://basehabitation.com/fr/) | Cabanes modulaires, site en français | Vocabulaire et parcours proches des nôtres | Inter, IvyPresto Display | Blanc, `#F5F5E7`, `#FF3B36` |
 | [Samara](https://www.samara.com/) | Maisons livrées finies | Très sobre, une photo et une phrase par produit | Regola | Blanc, noir |
 
+## Layouts de hero
+
+Relevés le 23 décembre 2026 sur un écran de 1440 × 810. Cinq pistes en sont tirées, plus la version actuelle, à comparer dans `prototypes/hero-pistes/` (en local). Aucune n'est retenue.
+
+| Piste | Principe | Vu chez |
+|---|---|---|
+| 1. Horizon | La phrase coupée en deux, aux deux bords de l'image, sur une même ligne | [Lightship](https://www.lightshiprv.com/) |
+| 2. Plein ciel | Titre en haut à gauche, deux liens dessous, le bas de l'image libre | [Still Form](https://stillform.homes/) |
+| 3. Fenêtre sur le jardin | Mots dispersés autour d'une petite vidéo, sur une image de nature | [Dwell](https://dwell.au/) |
+| 4. Cadre sur lin | Texte sur fond clair, image dans un cadre dessous | [Koto](https://koto.co.uk/), [Samara](https://www.samara.com/) |
+| 5. Signature | Le nom de la marque sur toute la largeur | [montarville](https://montarville.ca/) |
+| 6. Version actuelle | Titre en bas à gauche, fiche en verre à droite | [BCG](https://bcgbuildingdesign.com.au/) pour le titre |
+
+### Pistes en plein écran
+
+Deuxième série, demandée le 23 décembre 2026 : la vidéo reste en plein écran, seuls la position, la police et la taille du texte changent. À comparer dans `prototypes/hero-pistes/plein-ecran.html` (en local). **La piste B est retenue comme base** ; elle est déclinée plus bas. Les polices sont des essais, hors direction artistique.
+
+| Piste | Position | Police |
+|---|---|---|
+| A. Bandeau | Une ligne en bas, d'un bord à l'autre, en capitales | Sofia Sans Extra Condensed |
+| B. Murmure | Très petit, au centre de l'écran | Geist |
+| C. Affiche | Grand titre centré en haut | Bodoni Moda |
+| D. Escalier | Trois lignes fines en diagonale | Hanken Grotesk |
+| E. Chiffre | « 1 à 2 jours » en géant, le reste en petit | Archivo large |
+
+### Variantes de Murmure
+
+Troisième série, partie de la piste B : texte petit, vidéo en plein écran, en-tête avec l'icône du menu. À comparer dans `prototypes/hero-pistes/murmure.html` (en local). **Retenue : 3. Relais**, construite dans `site/`.
+
+| Variante | Principe |
+|---|---|
+| 1. Italique | Au centre, en Instrument Serif Italic |
+| 2. Sous-titre | En bas au centre, comme dans un film |
+| 3. Relais | Au centre, trois phrases qui se succèdent |
+| 4. Marge | À mi-hauteur, contre le bord gauche, en Familjen Grotesk |
+| 5. Verre | Au centre, avec le bouton de devis en verre juste dessous |
+| 6. Trois temps | Trois parties de même longueur, réparties à espaces égaux sur toute la largeur, en Familjen Grotesk capitales |
+
+## Menus
+
+Relevés le 23 décembre 2026. Cinq pistes à comparer dans `prototypes/menu-pistes/` (en local). **Retenue : 2. Moitié**, construite dans `site/` sans les images : le site reste visible à gauche.
+
+| Piste | Principe | Inspiration |
+|---|---|---|
+| 1. Fil | Les liens se déplient sous « MENU », sans fond | [Still Form](https://stillform.homes/) |
+| 2. Moitié | Un volet de lin sur la moitié droite ; à gauche, l'image du lien survolé | [Springs](https://springs.estate/) |
+| 3. Baie | La page coulisse comme une baie vitrée et découvre le jardin, avec les liens | Idée propre au projet |
+| 4. Verre | Un panneau de verre sort du bouton | [Belgrade Arbor](https://belgradearbor.rs/en) |
+| 5. Quatre carrés | Le picto grandit et devient quatre images, « Devis » au centre | Idée propre au projet ; images dans le menu vues chez [Dwell](https://dwell.au/) et [Lightship](https://www.lightshiprv.com/) |
+
 ## Polices
 
 - **Google Sans** : retenue. Libre (OFL), fichier dans `site/src/assets/fonts/`.

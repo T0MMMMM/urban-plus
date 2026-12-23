@@ -45,7 +45,7 @@ Fichiers dans `identite/logo/` : `urban-plus-texte-*.svg` (en-tête, Familjen Gr
 
 - **Familjen Grotesk** : les titres, sauf les deux phrases ci-dessous, le logo de l'en-tête et le mot « MENU ».
 - **Google Sans** : le texte courant et les boutons (proposé).
-- **Instrument Serif Italic** : très peu présente. Proposé : le titre du hero et la phrase qui conclut la 3D, nulle part ailleurs. Graisse 400, interlettrage 0, espace entre les mots +0,05 em. Viaoda Libre a été essayée puis écartée.
+- **Instrument Serif Italic** : très peu présente. Proposé : la phrase qui conclut la 3D, nulle part ailleurs. Le hero ne l'utilise plus depuis le 23 décembre 2026. Graisse 400, interlettrage 0, espace entre les mots +0,05 em. Viaoda Libre a été essayée puis écartée.
 
 Les titres ne sont pas forcément en majuscules : cela se décide au cas par cas. Par défaut, ils sont en casse normale. Le logo de l'en-tête et « MENU » sont toujours en majuscules.
 
@@ -56,9 +56,10 @@ Les titres ne sont pas forcément en majuscules : cela se décide au cas par cas
 | Rôle | Taille | Graisse | Interligne | Espacement des lettres |
 |---|---|---|---|---|
 | Grand titre (h1, h2) | de 44 à 100 px : `clamp(2.75rem, 6vw, 6.25rem)` | 500 | 1 | −4,5 % |
-| Titre du hero et phrase finale de la 3D, en Instrument Serif Italic | comme un grand titre | 400 | 1 | 0 |
+| Phrases du hero, en Google Sans | `clamp(1.5rem, 2.2vw, 2.25rem)` | 500 | 1,2 | −3 % |
+| Phrase finale de la 3D, en Instrument Serif Italic | comme un grand titre | 400 | 1 | 0 |
 | « MENU » (« URBAN » : 20,8 px, à l'essai) | 20 px (`1.25rem`) | 600 | 1 | −2 % |
-| Liens du menu | 32 px (`2rem`) | 500 | 1,2 | −3 % |
+| Liens du menu | `clamp(2.25rem, 4vw, 4rem)` | 500 | 1,12 | −4,5 % |
 | Petit titre (h3) | 18 px (`1.125rem`) | 600 | 1,2 | −1 % |
 | Texte courant | 18 px (`1.125rem`) | 400 | 1,45 | normal |
 | Boutons et commandes | 16 px (`1rem`) | 550 | 1,2 | normal |
@@ -102,7 +103,7 @@ Les titres ne sont pas forcément en majuscules : cela se décide au cas par cas
 
 | Élément | `border-radius` |
 |---|---|
-| Grandes photos, menu, fiches du hero, cartes | 32 px (`2rem`) |
+| Grandes photos, cartes | 32 px (`2rem`) |
 | Fiche posée dans une photo déjà arrondie | 24 px (`1.5rem`) |
 | Boutons, barre de commandes | 20 px (`1.25rem`) |
 | Option à l'intérieur d'une barre de commandes | 16 px (`1rem`) |
@@ -117,7 +118,7 @@ Les titres ne sont pas forcément en majuscules : cela se décide au cas par cas
 
 - Très simple : logo en haut à gauche, « MENU » et son icône en haut à droite, rien d'autre.
 - Le logo et « MENU » doivent paraître de la même hauteur : même police, même graisse, même ligne de base. À taille égale, « MENU » semble plus grand à cause de son M large. « URBAN » est donc agrandi de 4 % (**à l'essai**). L'icône du menu a la hauteur des capitales et s'aligne dessus.
-- Au survol de « MENU », les quatre carrés forment une croix et le menu s'affiche. L'ouverture au survol se fera plus tard ; pour l'instant, le menu s'ouvre au clic. Il faudra garder le clic et le clavier, car il n'y a pas de survol au doigt.
+- Au survol de « MENU », les quatre carrés s'écartent un peu. Au clic, ils forment une croix et le menu s'ouvre (**décidé** le 23 décembre 2026, remplace l'ouverture au survol).
 - C'est un **masque qui inverse les couleurs**, pixel par pixel, comme chez [Still Form](https://stillform.homes/). Quand la limite entre deux sections passe derrière le logo, elle le coupe en deux couleurs. Ce n'est pas un changement de couleur par section.
 
 ```css
@@ -130,9 +131,17 @@ Les titres ne sont pas forcément en majuscules : cela se décide au cas par cas
 
 Le logo et le texte doivent être en blanc pur : c'est ce qui donne l'inverse exact.
 
-Taille de « MENU » : 20 px ; du logo : 20,8 px, à l'essai. Contenu du menu : voir `PROJET.md`. **Proposé** : le bouton ouvre un panneau de verre en haut à droite, avec les cinq liens.
+Taille de « MENU » : 20 px ; du logo : 20,8 px, à l'essai. Contenu du menu : voir `PROJET.md`.
 
 **À surveiller** : sur les tons moyens d'une photo (feuillages, ciel gris), l'inverse est lui aussi un ton moyen et le logo se lit mal. Choisir des images nettement claires ou sombres en haut, ou y ajouter un léger dégradé.
+
+### Menu ouvert
+
+**Décidé** (23 décembre 2026). Code dans `site/src/components/Menu.astro`.
+
+- Un panneau lin glisse de la droite vers la gauche en 0,8 s et couvre la moitié droite de l'écran. À gauche, le site reste visible et ne change pas, même au survol des liens. Sur mobile, le panneau couvre tout l'écran, avec les liens en bas, près du pouce.
+- Au survol ou au clavier, les autres liens s'estompent.
+- « MENU » devient « FERMER », à la même place. Le menu se ferme aussi avec Échap, en cliquant à côté du panneau ou en choisissant un lien.
 
 ## Glassmorphisme
 
@@ -149,7 +158,7 @@ Taille de « MENU » : 20 px ; du logo : 20,8 px, à l'essai. Contenu du menu : 
 
 Où l'utiliser :
 
-- **Oui** : menu, fiches et commandes posés sur une photo, une vidéo ou la 3D.
+- **Oui** : fiches et commandes posés sur une photo, une vidéo ou la 3D.
 - **Non** : sur un fond uni, où l'effet ne se voit pas, ni sur le bouton principal, qui reste plein.
 
 Contraintes techniques :
@@ -160,7 +169,7 @@ Contraintes techniques :
 
 ## Icône du menu
 
-**Validé** : quatre petits carrés qui se rejoignent en croix au survol, en 0,5 s. Code dans `site/src/components/MenuIcon.astro`.
+**Décidé** : quatre petits carrés qui s'écartent au survol et se rejoignent en croix à l'ouverture, en 0,5 s. Code dans `site/src/components/MenuIcon.astro`.
 
 ## Pictos et cotes
 
@@ -185,7 +194,7 @@ Les cotes affichées devront être les vraies dimensions, à obtenir d'Urban+.
 - Elle se termine par une phrase dans l'esprit de : « Vous voyez ? Ça ne prendra pas plus de temps pour l'installer chez vous. » Formulation à accorder avec le délai réel de pose.
 - On ne reprend pas la photo qui se transforme en 3D, vue chez Still Form.
 
-**Proposé** : le grand titre en bas à gauche, une fiche de verre avec le bouton de devis en bas à droite, et un dégradé noir sous le titre pour qu'il reste lisible.
+**Décidé** (23 décembre 2026) : la variante « Relais ». Trois phrases courtes se succèdent au centre de la vidéo, 3 s chacune, en fondu avec un léger flou. En bas, « Cottage Nature » à gauche et le lien de devis à droite. Avec « réduire les animations », les trois phrases s'affichent ensemble. Phrases retenues : « Ouvrez la baie. », « Posez vos valises. », « Vous êtes chez vous. »
 
 ## Images
 
