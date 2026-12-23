@@ -1,6 +1,4 @@
 ---
-import MenuIcon from "./MenuIcon.astro";
-
 const links = [
   { label: "Nos modèles", href: "/#modeles" },
   { label: "Pour les campings", href: "/campings" },
@@ -11,21 +9,82 @@ const links = [
 ---
 
 <nav
-  class="glass squircle-panel fixed inset-auto top-4 right-4 w-[min(26rem,calc(100vw-2rem))] px-7 pt-4 pb-7 font-title backdrop:bg-black/25"
+  class="menu tone-linen fixed inset-y-0 right-0 z-1 w-full overflow-y-auto border-line px-margin pt-28 pb-9 font-title text-menu md:w-1/2 md:border-l"
   id="menu"
-  popover
   aria-label="Principale"
+  inert
 >
-  <button class="ml-auto flex items-baseline gap-[0.6rem] py-3 text-header uppercase" type="button" popovertarget="menu" popovertargetaction="hide">
-    Fermer<MenuIcon isCross />
-  </button>
-  <ul class="mt-10 grid gap-2 text-menu">
-    {links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+  <ul class="flex min-h-full flex-col justify-end">
+    {links.map(({ label, href }, index) => (
+      <li style={`--index: ${index}`}><a class="block w-fit py-[0.05em]" href={href}>{label}</a></li>
+    ))}
   </ul>
 </nav>
 
+<style>
+  /* Le panneau glisse depuis la droite. Il déborde d'un pixel pour ne laisser aucun filet au bord de l'écran. */
+  .menu {
+    box-shadow: 1px 0 0 var(--page);
+    transition: translate 0.8s var(--ease-out);
+  }
+  .menu[inert] {
+    translate: calc(100% + 1px) 0;
+  }
+
+  li {
+    transition:
+      opacity 0.6s calc(0.2s + var(--index) * 0.06s),
+      translate 0.8s var(--ease-out) calc(0.2s + var(--index) * 0.06s);
+  }
+  .menu[inert] li {
+    opacity: 0;
+    translate: 0 0.8em;
+    transition-delay: 0s;
+  }
+  a {
+    transition: opacity 0.3s;
+  }
+  ul:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) {
+    opacity: 0.5;
+  }
+
+  /* La page ne défile pas sous le menu ; la place de la barre de défilement prend la couleur du panneau */
+  :global(html:has(#menu:not([inert]))) {
+    overflow: hidden;
+    background: var(--color-linen);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu,
+    li {
+      transition: none;
+    }
+  }
+</style>
+
 <script>
-  // Un lien vers une section de la même page ne recharge rien : le menu doit se fermer lui-même.
   const menu = document.getElementById("menu")!;
-  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => menu.hidePopover()));
+  const main = document.querySelector("main")!;
+  const button = document.querySelector<HTMLButtonElement>("[aria-controls='menu']")!;
+  const buttonLabel = button.querySelector("span")!;
+
+  /** Ouvre ou ferme le menu. La page est inactive tant qu'il est ouvert. */
+  function toggleMenu(isOpen: boolean): void {
+    menu.inert = !isOpen;
+    main.inert = isOpen;
+    button.setAttribute("aria-expanded", String(isOpen));
+    buttonLabel.textContent = isOpen ? "Fermer" : "Menu";
+  }
+
+  // Un clic sur un lien ou à côté du panneau ferme le menu. Un lien vers la même page ne recharge rien.
+  document.addEventListener("click", ({ target }) => {
+    const element = target as Element;
+    if (button.contains(element)) toggleMenu(menu.inert);
+    else if (!menu.contains(element) || element.closest("a")) toggleMenu(false);
+  });
+  document.addEventListener("keydown", ({ key }) => {
+    if (key !== "Escape" || menu.inert) return;
+    toggleMenu(false);
+    button.focus();
+  });
 </script>

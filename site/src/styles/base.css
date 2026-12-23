@@ -1,5 +1,8 @@
 @layer base {
   html {
+    /* Garde la place de la barre de défilement : rien ne bouge d'une page à l'autre ni à l'ouverture du menu */
+    scrollbar-gutter: stable;
+
     @media (prefers-reduced-motion: no-preference) {
       scroll-behavior: smooth;
     }
