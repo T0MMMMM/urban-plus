@@ -1,15 +1,20 @@
 ---
+import Audiences from "../components/home/Audiences.astro";
+import Construction from "../components/home/Construction.astro";
 import Hero from "../components/home/Hero.astro";
-import Section from "../components/Section.astro";
+import Living from "../components/home/Living.astro";
+import Models from "../components/home/Models.astro";
+import Quote from "../components/home/Quote.astro";
+import Testimonials from "../components/home/Testimonials.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="Urban+">
   <Hero />
-  <Section title="Construction en 3D" />
-  <Section title="Deux entrées" tone="linen" />
-  <Section title="Vivre dedans" />
-  <Section title="Nos modèles" tone="linen" id="modeles" />
-  <Section title="Témoignages" />
-  <Section title="Devis" tone="linen" id="devis" />
+  <Construction />
+  <Audiences />
+  <Living />
+  <Models />
+  <Testimonials />
+  <Quote />
 </BaseLayout>

@@ -8,7 +8,7 @@ interface Props {
 const { title, tone = "black", id } = Astro.props;
 ---
 
-<section class:list={["grid gap-16 px-margin py-section", tone === "linen" ? "tone-linen" : "tone-black"]} id={id}>
+<section class:list={["grid grid-cols-1 gap-16 px-margin py-section", tone === "linen" ? "tone-linen" : "tone-black"]} id={id}>
   <h2 class="max-w-[15ch]">{title}</h2>
   <slot />
 </section>

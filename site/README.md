@@ -22,11 +22,13 @@ npm run build    # vérifie les types, puis génère dist/
 | `src/scripts/` | Le code exécuté dans le navigateur |
 | `src/assets/` | Polices, images et vidéos |
 
+Une section encore vide affiche des `Placeholder`, qui disent ce qui viendra à cet endroit. Ils disparaissent quand le visuel est fait.
+
 ## Règles de style
 
 - Une couleur, une taille de texte ou un rayon vient toujours de `tokens.css`. Les couleurs, tailles et rayons par défaut de Tailwind sont retirés.
 - Ton d'une section : `tone-black` ou `tone-linen`. Le texte (`text-text`), le texte secondaire (`text-quiet`) et les filets (`border-line`) s'adaptent.
 - Angles : `squircle-panel`, `squircle-inset`, `squircle-button`, `squircle-option`.
 - Marges : `px-margin` et `py-section`.
-- Titres : `h1`, `h2` et `h3` ont déjà leur style. `title-serif` est réservé au titre du hero et à la phrase finale de la 3D.
+- Titres : `h1`, `h2` et `h3` ont déjà leur style. `title-serif` est réservé à la phrase finale de la 3D.
 - Classes Tailwind pour la mise en page. Un bloc `<style>` dans le composant pour ce qui lui est propre.
