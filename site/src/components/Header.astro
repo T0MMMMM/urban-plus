@@ -1,0 +1,51 @@
+---
+import MenuIcon from "./MenuIcon.astro";
+---
+
+<header class="header font-title text-header uppercase">
+  <a class="header__logo" href="/" aria-label="Urban+, accueil">
+    Urban<svg class="header__plus" viewBox="0 0 42 42" aria-hidden="true"><path d="M14.5 0h13v14.5H42v13H27.5V42h-13V27.5H0v-13h14.5Z" /></svg>
+  </a>
+  <button class="header__menu" type="button" popovertarget="menu">Menu<MenuIcon /></button>
+</header>
+
+<style>
+  /* Des formes en blanc pur, en différence : chaque pixel inverse celui qu'il recouvre */
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1rem var(--spacing-margin);
+    color: #fff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+  }
+  .header__logo,
+  .header__menu {
+    display: flex;
+    align-items: baseline;
+    padding-block: 0.75rem;
+    pointer-events: auto;
+  }
+  /* Compense l'effet d'optique : le M large fait paraître MENU plus grand */
+  .header__logo {
+    font-size: 1.3rem;
+  }
+  /* Le plus s'aligne sur le haut des capitales, hautes de 0.65 em */
+  .header__plus {
+    width: 0.3em;
+    margin-left: 0.07em;
+    translate: 0 -0.35em;
+    fill: currentColor;
+  }
+  .header__menu {
+    gap: 0.6rem;
+    text-transform: inherit;
+  }
+  :global(body:has(#menu:popover-open)) .header__menu {
+    visibility: hidden;
+  }
+</style>

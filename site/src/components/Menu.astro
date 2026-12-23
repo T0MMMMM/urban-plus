@@ -1,0 +1,31 @@
+---
+import MenuIcon from "./MenuIcon.astro";
+
+const links = [
+  { label: "Nos modèles", href: "/#modeles" },
+  { label: "Pour les campings", href: "/campings" },
+  { label: "Pour les particuliers", href: "/particuliers" },
+  { label: "L’atelier", href: "/atelier" },
+  { label: "Devis", href: "/#devis" },
+];
+---
+
+<nav
+  class="glass squircle-panel fixed inset-auto top-4 right-4 w-[min(26rem,calc(100vw-2rem))] px-7 pt-4 pb-7 font-title backdrop:bg-black/25"
+  id="menu"
+  popover
+  aria-label="Principale"
+>
+  <button class="ml-auto flex items-baseline gap-[0.6rem] py-3 text-header uppercase" type="button" popovertarget="menu" popovertargetaction="hide">
+    Fermer<MenuIcon isCross />
+  </button>
+  <ul class="mt-10 grid gap-2 text-menu">
+    {links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+  </ul>
+</nav>
+
+<script>
+  // Un lien vers une section de la même page ne recharge rien : le menu doit se fermer lui-même.
+  const menu = document.getElementById("menu")!;
+  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => menu.hidePopover()));
+</script>

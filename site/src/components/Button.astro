@@ -1,0 +1,9 @@
+---
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<a class="squircle-button inline-block bg-text px-[1.6rem] py-4 text-control text-page" href={href}><slot /></a>

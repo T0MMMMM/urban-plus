@@ -1,0 +1,29 @@
+@layer base {
+  html {
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply tone-black font-sans text-body;
+  }
+
+  h1,
+  h2 {
+    @apply font-title text-title text-balance;
+  }
+
+  h3 {
+    @apply font-title text-subtitle text-balance;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}

@@ -1,0 +1,47 @@
+---
+interface Props {
+  isCross?: boolean;
+}
+
+const { isCross = false } = Astro.props;
+---
+
+<svg class:list={["menu-icon", { "menu-icon--cross": isCross }]} viewBox="-6 -6 12 12" aria-hidden="true">
+  {[1, 2, 3, 4].map(() => <rect x="-2" y="-2" width="4" height="4" />)}
+</svg>
+
+<style>
+  /* Quatre carrés, aussi hauts que les capitales, qui forment une croix au survol */
+  .menu-icon {
+    width: 0.65em;
+    height: 0.65em;
+    fill: currentColor;
+    overflow: visible;
+    transition: rotate 0.5s var(--ease-out);
+  }
+  rect {
+    transform: var(--shape);
+    transition: transform 0.5s var(--ease-out);
+  }
+  rect:nth-child(1) { --shape: translate(-4px, -4px); }
+  rect:nth-child(2) { --shape: translate(4px, -4px); }
+  rect:nth-child(3) { --shape: translate(4px, 4px); }
+  rect:nth-child(4) { --shape: translate(-4px, 4px); }
+
+  .menu-icon--cross,
+  :global(button:is(:hover, :focus-visible)) .menu-icon {
+    rotate: 45deg;
+
+    rect:nth-child(1) { --shape: translate(0, -3.5px) scale(0.8, 1.75); }
+    rect:nth-child(2) { --shape: translate(3.5px, 0) scale(1.75, 0.8); }
+    rect:nth-child(3) { --shape: translate(0, 3.5px) scale(0.8, 1.75); }
+    rect:nth-child(4) { --shape: translate(-3.5px, 0) scale(1.75, 0.8); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-icon,
+    rect {
+      transition: none;
+    }
+  }
+</style>

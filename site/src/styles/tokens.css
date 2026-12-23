@@ -1,0 +1,88 @@
+/* Les valeurs de docs/DIRECTION_ARTISTIQUE.md. « initial » retire les valeurs par défaut de Tailwind. */
+@theme {
+  /* Couleurs */
+  --color-*: initial;
+  --color-black: #0e0f0f;
+  --color-linen: #f5f1ea;
+
+  /* Tailles de texte */
+  --text-*: initial;
+  --text-title: clamp(2.75rem, 6vw, 6.25rem);
+  --text-title--line-height: 1;
+  --text-title--letter-spacing: -0.045em;
+  --text-title--font-weight: 500;
+  --text-menu: 2rem;
+  --text-menu--line-height: 1.2;
+  --text-menu--letter-spacing: -0.03em;
+  --text-menu--font-weight: 500;
+  --text-header: 1.25rem;
+  --text-header--line-height: 1;
+  --text-header--letter-spacing: -0.02em;
+  --text-header--font-weight: 600;
+  --text-subtitle: 1.125rem;
+  --text-subtitle--line-height: 1.2;
+  --text-subtitle--letter-spacing: -0.01em;
+  --text-subtitle--font-weight: 600;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.45;
+  --text-control: 1rem;
+  --text-control--line-height: 1.2;
+  --text-control--font-weight: 550;
+
+  /* Espacements, en plus de l'échelle de Tailwind */
+  --spacing-section: clamp(6rem, 11vw, 10rem);
+  --spacing-margin: clamp(1.25rem, 4.2vw, 3.75rem);
+
+  /* Angles */
+  --radius-*: initial;
+  --radius-panel: 2rem;
+  --radius-inset: 1.5rem;
+  --radius-button: 1.25rem;
+  --radius-option: 1rem;
+
+  /* Mouvement */
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Valeurs qui dépendent du ton de la section ou des polices chargées par Astro */
+@theme inline {
+  --color-page: var(--page);
+  --color-text: var(--text);
+  --color-quiet: color-mix(in srgb, var(--text) 66%, var(--page));
+  --color-line: color-mix(in srgb, var(--text) 18%, var(--page));
+
+  --font-*: initial;
+  --font-sans: var(--font-google-sans);
+  --font-title: var(--font-familjen-grotesk);
+  --font-serif: var(--font-instrument-serif);
+}
+
+@utility tone-black {
+  --page: var(--color-black);
+  --text: var(--color-linen);
+  background-color: var(--page);
+  color: var(--text);
+}
+
+@utility tone-linen {
+  --page: var(--color-linen);
+  --text: var(--color-black);
+  background-color: var(--page);
+  color: var(--text);
+}
+
+/* squircle-panel, squircle-inset, squircle-button, squircle-option */
+@utility squircle-* {
+  border-radius: --value(--radius-*);
+  corner-shape: squircle;
+}
+
+/* Réservé au titre du hero et à la phrase finale de la 3D */
+@utility title-serif {
+  font-family: var(--font-instrument-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  word-spacing: 0.05em;
+}

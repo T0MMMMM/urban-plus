@@ -1,0 +1,35 @@
+---
+import heroPoster from "../../assets/hero/hero-example.jpg";
+import heroVideo from "../../assets/hero/hero-example.mp4?url";
+import Button from "../Button.astro";
+---
+
+<section class="hero relative isolate flex min-h-svh flex-wrap content-end items-end justify-between gap-8 px-margin pt-32 pb-16">
+  <video class="absolute inset-0 -z-1 size-full object-cover" poster={heroPoster.src} autoplay muted loop playsinline aria-hidden="true">
+    <source src={heroVideo} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+  </video>
+  <h1 class="title-serif max-w-[12ch]">Livré fini. Posé en 1 à 2 jours.</h1>
+  <div class="glass squircle-panel grid max-w-88 justify-items-start gap-5 p-7">
+    <p>Le Cottage Nature, à ossature bois, est fabriqué à Béziers et habitable toute l’année.</p>
+    <Button href="#devis">Demander un devis</Button>
+  </div>
+</section>
+
+<style>
+  /* Assombrit la vidéo sous l'en-tête et sous le titre, pour qu'ils restent lisibles */
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(color-mix(in srgb, var(--color-black) 85%, transparent), transparent 11rem),
+      linear-gradient(to top right, color-mix(in srgb, var(--color-black) 80%, transparent), transparent 58%);
+
+    @media (width < 48rem) {
+      background:
+        linear-gradient(color-mix(in srgb, var(--color-black) 85%, transparent), transparent 11rem),
+        linear-gradient(to top, color-mix(in srgb, var(--color-black) 95%, transparent) 35%, color-mix(in srgb, var(--color-black) 55%, transparent) 62%, transparent 82%);
+    }
+  }
+</style>
