@@ -18,4 +18,16 @@
       backdrop-filter: none;
     }
   }
+
+  /* Vitre dépolie, en plein écran. La même teinte sur toutes les sections, claires ou sombres. */
+  .frosted-glass {
+    background: color-mix(in srgb, var(--color-black) 25%, transparent);
+    color: var(--color-linen);
+    backdrop-filter: blur(26px) saturate(1.8) brightness(0.45);
+
+    @media (prefers-reduced-transparency: reduce) {
+      background: var(--color-black);
+      backdrop-filter: none;
+    }
+  }
 }

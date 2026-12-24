@@ -11,13 +11,14 @@
   --text-title--line-height: 1;
   --text-title--letter-spacing: -0.045em;
   --text-title--font-weight: 500;
-  --text-hero: clamp(1.5rem, 2.2vw, 2.25rem);
-  --text-hero--line-height: 1.2;
-  --text-hero--letter-spacing: -0.03em;
-  --text-hero--font-weight: 500;
-  --text-menu: clamp(2.25rem, 4vw, 4rem);
-  --text-menu--line-height: 1.12;
-  --text-menu--letter-spacing: -0.045em;
+  /* Les mots géants du hero, limités aussi par la hauteur de l'écran */
+  --text-giant: min(18.6vw, 36svh);
+  --text-giant--line-height: 0.9;
+  --text-giant--letter-spacing: -0.065em;
+  --text-giant--font-weight: 500;
+  --text-menu: min(11.5vw, 2rem + 4.8vw, 13svh, 7.5rem);
+  --text-menu--line-height: 1.05;
+  --text-menu--letter-spacing: -0.055em;
   --text-menu--font-weight: 500;
   --text-header: 1.25rem;
   --text-header--line-height: 1;
@@ -32,6 +33,10 @@
   --text-control: 1rem;
   --text-control--line-height: 1.2;
   --text-control--font-weight: 550;
+  /* Les noms des pièces sur le plan */
+  --text-label: clamp(0.75rem, 0.62rem + 0.6vw, 1rem);
+  --text-label--line-height: 1.2;
+  --text-label--font-weight: 550;
 
   /* Espacements, en plus de l'échelle de Tailwind */
   --spacing-section: clamp(6rem, 11vw, 10rem);

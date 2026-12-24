@@ -1,0 +1,12 @@
+/* Forme qui prend le ton inverse de ce qu'elle recouvre : noir sur clair, blanc sur sombre, gris entre les deux. */
+@layer components {
+  .inverted-tone {
+    /* Le flou lisse les détails. Saturation, teinte et sépia assombrissent les verts : aussi clair que le ciel,
+       un feuillage donne pourtant du blanc et le ciel du noir. La seconde luminosité place la bascule entre les deux. */
+    backdrop-filter: blur(4px) brightness(0.8) saturate(4) hue-rotate(60deg) sepia(1) grayscale(1) brightness(0.8) contrast(6) invert(1);
+
+    @supports not (backdrop-filter: blur(4px)) {
+      background: var(--color-black);
+    }
+  }
+}

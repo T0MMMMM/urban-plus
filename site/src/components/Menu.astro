@@ -9,36 +9,42 @@ const links = [
 ---
 
 <nav
-  class="menu tone-linen fixed inset-y-0 right-0 z-1 w-full overflow-y-auto border-line px-margin pt-28 pb-9 font-title text-menu md:w-1/2 md:border-l"
+  class="menu frosted-glass fixed inset-0 z-1 overflow-x-hidden overflow-y-auto overscroll-contain font-title text-menu"
   id="menu"
   aria-label="Principale"
   inert
 >
-  <ul class="flex min-h-full flex-col justify-end">
+  <ul class="flex flex-col justify-end px-margin pt-24 pb-9 md:justify-center">
     {links.map(({ label, href }, index) => (
-      <li style={`--index: ${index}`}><a class="block w-fit py-[0.05em]" href={href}>{label}</a></li>
+      <li style={`--index: ${index}`}><a class="block w-fit" href={href}>{label}</a></li>
     ))}
   </ul>
 </nav>
 
 <style>
-  /* Le panneau glisse depuis la droite. Il déborde d'un pixel pour ne laisser aucun filet au bord de l'écran. */
+  /* La vitre couvre la page depuis la droite */
   .menu {
-    box-shadow: 1px 0 0 var(--page);
-    transition: translate 0.8s var(--ease-out);
+    clip-path: inset(0);
+    scrollbar-width: none;
+    transition: clip-path 0.9s var(--ease-out);
   }
   .menu[inert] {
-    translate: calc(100% + 1px) 0;
+    clip-path: inset(0 0 0 100%);
+  }
+  /* Un pixel de trop : le menu défile toujours lui-même, donc jamais la page derrière */
+  ul {
+    min-height: calc(100% + 1px);
   }
 
+  /* Les liens arrivent de la droite, l'un après l'autre */
   li {
     transition:
-      opacity 0.6s calc(0.2s + var(--index) * 0.06s),
-      translate 0.8s var(--ease-out) calc(0.2s + var(--index) * 0.06s);
+      opacity 0.5s calc(0.15s + var(--index) * 0.07s),
+      translate 1s var(--ease-out) calc(0.15s + var(--index) * 0.07s);
   }
   .menu[inert] li {
     opacity: 0;
-    translate: 0 0.8em;
+    translate: 14vw 0;
     transition-delay: 0s;
   }
   a {
@@ -46,12 +52,6 @@ const links = [
   }
   ul:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) {
     opacity: 0.5;
-  }
-
-  /* La page ne défile pas sous le menu ; la place de la barre de défilement prend la couleur du panneau */
-  :global(html:has(#menu:not([inert]))) {
-    overflow: hidden;
-    background: var(--color-linen);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -66,22 +66,18 @@ const links = [
   const menu = document.getElementById("menu")!;
   const main = document.querySelector("main")!;
   const button = document.querySelector<HTMLButtonElement>("[aria-controls='menu']")!;
-  const buttonLabel = button.querySelector("span")!;
 
   /** Ouvre ou ferme le menu. La page est inactive tant qu'il est ouvert. */
   function toggleMenu(isOpen: boolean): void {
     menu.inert = !isOpen;
     main.inert = isOpen;
     button.setAttribute("aria-expanded", String(isOpen));
-    buttonLabel.textContent = isOpen ? "Fermer" : "Menu";
+    button.setAttribute("aria-label", isOpen ? "Fermer" : "Menu");
   }
 
-  // Un clic sur un lien ou à côté du panneau ferme le menu. Un lien vers la même page ne recharge rien.
-  document.addEventListener("click", ({ target }) => {
-    const element = target as Element;
-    if (button.contains(element)) toggleMenu(menu.inert);
-    else if (!menu.contains(element) || element.closest("a")) toggleMenu(false);
-  });
+  button.addEventListener("click", () => toggleMenu(menu.inert));
+  // Un clic sur un lien ou sur la vitre ferme le menu. Un lien vers la même page ne recharge rien.
+  menu.addEventListener("click", () => toggleMenu(false));
   document.addEventListener("keydown", ({ key }) => {
     if (key !== "Escape" || menu.inert) return;
     toggleMenu(false);

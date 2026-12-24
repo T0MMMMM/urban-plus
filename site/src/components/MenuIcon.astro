@@ -1,43 +1,49 @@
-<svg class="menu-icon" viewBox="-6 -6 12 12" aria-hidden="true">
-  {[1, 2, 3, 4].map(() => <rect x="-2" y="-2" width="4" height="4" />)}
-</svg>
+<span class="menu-icon" aria-hidden="true">
+  {[1, 2, 3, 4].map(() => <span class="square inverted-tone" />)}
+</span>
 
 <style>
   /* Quatre carrés, aussi hauts que les capitales : ils s'écartent au survol et forment une croix à l'ouverture */
   .menu-icon {
-    --distance: 4px;
+    /* Un carré fait 4 unités de côté, le picto 12 */
+    --unit: calc(0.65em / 12);
+    --distance: calc(4 * var(--unit));
 
+    display: grid;
+    place-items: center;
     width: 0.65em;
     height: 0.65em;
-    fill: currentColor;
-    overflow: visible;
     transition: rotate 0.5s var(--ease-out);
   }
-  rect {
+  .square {
+    grid-area: 1 / 1;
+    width: calc(4 * var(--unit));
+    height: calc(4 * var(--unit));
     transform: var(--shape);
     transition: transform 0.5s var(--ease-out);
   }
-  rect:nth-child(1) { --shape: translate(calc(-1 * var(--distance)), calc(-1 * var(--distance))); }
-  rect:nth-child(2) { --shape: translate(var(--distance), calc(-1 * var(--distance))); }
-  rect:nth-child(3) { --shape: translate(var(--distance), var(--distance)); }
-  rect:nth-child(4) { --shape: translate(calc(-1 * var(--distance)), var(--distance)); }
+  .square:nth-child(1) { --shape: translate(calc(-1 * var(--distance)), calc(-1 * var(--distance))); }
+  .square:nth-child(2) { --shape: translate(var(--distance), calc(-1 * var(--distance))); }
+  .square:nth-child(3) { --shape: translate(var(--distance), var(--distance)); }
+  .square:nth-child(4) { --shape: translate(calc(-1 * var(--distance)), var(--distance)); }
 
   :global(button:is(:hover, :focus-visible)) .menu-icon {
-    --distance: 5.5px;
+    --distance: calc(5.5 * var(--unit));
   }
 
+  /* Les branches se touchent sans se chevaucher : une forme posée sur une autre l'inverserait */
   :global([aria-expanded="true"]) .menu-icon {
     rotate: 45deg;
 
-    rect:nth-child(1) { --shape: translate(0, -3.5px) scale(0.8, 1.75); }
-    rect:nth-child(2) { --shape: translate(3.5px, 0) scale(1.75, 0.8); }
-    rect:nth-child(3) { --shape: translate(0, 3.5px) scale(0.8, 1.75); }
-    rect:nth-child(4) { --shape: translate(-3.5px, 0) scale(1.75, 0.8); }
+    .square:nth-child(1) { --shape: translate(0, calc(-3.5 * var(--unit))) scale(0.8, 1.75); }
+    .square:nth-child(2) { --shape: translate(calc(4.3 * var(--unit)), 0) scale(1.35, 0.8); }
+    .square:nth-child(3) { --shape: translate(0, calc(3.5 * var(--unit))) scale(0.8, 1.75); }
+    .square:nth-child(4) { --shape: translate(calc(-4.3 * var(--unit)), 0) scale(1.35, 0.8); }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .menu-icon,
-    rect {
+    .square {
       transition: none;
     }
   }

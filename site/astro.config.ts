@@ -1,9 +1,15 @@
+import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
   site: "https://urbanplus.fr",
-  vite: { plugins: [tailwindcss()] },
+  integrations: [react()],
+  vite: {
+    plugins: [tailwindcss()],
+    /* Three.js pèse 1 Mo (265 Ko compressé), dans un fichier à part, chargé après le texte */
+    build: { chunkSizeWarningLimit: 1100 },
+  },
   fonts: [
     {
       provider: fontProviders.local(),

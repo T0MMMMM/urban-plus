@@ -2,47 +2,56 @@
 import MenuIcon from "./MenuIcon.astro";
 ---
 
-<header class="header font-title text-header uppercase">
-  <a class="header__logo" href="/" aria-label="Urban+, accueil">
-    Urban<svg class="header__plus" viewBox="0 0 42 42" aria-hidden="true"><path d="M14.5 0h13v14.5H42v13H27.5V42h-13V27.5H0v-13h14.5Z" /></svg>
-  </a>
-  <button class="header__menu" type="button" aria-controls="menu" aria-expanded="false"><span>Menu</span><MenuIcon /></button>
+<header class="header text-header">
+  <a class="header__logo" href="/" aria-label="Urban+, accueil"><span class="header__wordmark inverted-tone"></span></a>
+  <button class="header__menu" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false">
+    <span class="header__label inverted-tone"></span>
+    <MenuIcon />
+  </button>
 </header>
 
 <style>
-  /* Des formes en blanc pur, en différence : chaque pixel inverse celui qu'il recouvre */
   .header {
     position: fixed;
     inset: 0 0 auto;
     z-index: 2;
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: flex-end;
     padding: 1rem var(--spacing-margin);
-    color: #fff;
-    mix-blend-mode: difference;
     pointer-events: none;
   }
   .header__logo,
   .header__menu {
     display: flex;
-    align-items: baseline;
-    padding-block: 0.75rem;
+    align-items: center;
+    padding-block: 1.05rem 0.9rem;
     pointer-events: auto;
   }
   /* Compense l'effet d'optique : le M large fait paraître MENU plus grand */
   .header__logo {
     font-size: 1.3rem;
   }
-  /* Le plus s'aligne sur le haut des capitales, hautes de 0.65 em */
-  .header__plus {
-    width: 0.3em;
-    margin-left: 0.07em;
-    translate: 0 -0.35em;
-    fill: currentColor;
-  }
   .header__menu {
     gap: 0.6rem;
-    text-transform: inherit;
+  }
+
+  /* Les mots sont des masques, dessinés par docs/identite/logo/dessiner_entete.py, qui donne aussi leur largeur */
+  .header__wordmark,
+  .header__label {
+    height: 0.69em;
+    mask: var(--shape) center / 100% 100% no-repeat;
+  }
+  .header__wordmark {
+    --shape: url("../assets/header/logo.svg");
+    width: 3.465em;
+  }
+  .header__label {
+    --shape: url("../assets/header/menu.svg");
+    width: 2.723em;
+  }
+  [aria-expanded="true"] .header__label {
+    --shape: url("../assets/header/fermer.svg");
+    width: 3.582em;
   }
 </style>

@@ -1,6 +1,6 @@
 # Site Urban+
 
-Site statique : Astro, TypeScript et Tailwind.
+Site statique : Astro, TypeScript et Tailwind. React et Three.js pour la 3D.
 
 ```sh
 npm install
@@ -16,11 +16,12 @@ npm run build    # vérifie les types, puis génère dist/
 | `src/layouts/` | Le cadre commun : polices, en-tête, menu |
 | `src/components/` | Les éléments communs à plusieurs pages |
 | `src/components/home/` | Les sections propres à l'accueil. Même principe pour les autres pages. |
+| `src/components/home/film/` | Le film 3D du hero. `timeline.ts` règle les moments, `camera.ts` les cadrages, `garden/` le jardin. |
 | `src/styles/tokens.css` | **Toutes les valeurs de la direction artistique** |
 | `src/styles/base.css` | Le style par défaut des balises |
 | `src/styles/glass.css` | Le verre |
 | `src/scripts/` | Le code exécuté dans le navigateur |
-| `src/assets/` | Polices, images et vidéos |
+| `src/assets/` | Polices, images et modèle 3D |
 
 Une section encore vide affiche des `Placeholder`, qui disent ce qui viendra à cet endroit. Ils disparaissent quand le visuel est fait.
 

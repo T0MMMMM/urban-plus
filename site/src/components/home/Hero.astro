@@ -1,58 +1,188 @@
 ---
-import heroPoster from "../../assets/hero/hero-example.jpg";
-import heroVideo from "../../assets/hero/hero-example.mp4?url";
-
-// Trois phrases : le rythme de l'animation en dépend
-const phrases = ["Ouvrez la baie.", "Posez vos valises.", "Vous êtes chez vous."];
+import cottageStill from "../../assets/hero/cottage-nature.webp";
+import FilmScene from "./film/FilmScene";
+import { ROOMS } from "./film/rooms";
+import { FILM_SCREENS, PHASES, WORDS } from "./film/timeline";
 ---
 
-<section class="hero relative isolate flex min-h-svh flex-col px-margin pt-28 pb-5">
-  <video class="absolute inset-0 -z-1 size-full object-cover" poster={heroPoster.src} autoplay muted loop playsinline aria-hidden="true">
-    <source src={heroVideo} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
-  </video>
-  <h1 class="my-auto grid text-center font-sans text-hero">
-    {phrases.map((phrase, index) => <span class="phrase" style={`--index: ${index}`}>{phrase} </span>)}
-  </h1>
-  <div class="flex items-center justify-between gap-4 text-control">
-    <p>Cottage Nature</p>
-    <a class="py-3 underline underline-offset-[0.4em]" href="#devis">Demander un devis</a>
+<section class="hero tone-linen relative" style={`--screens: ${FILM_SCREENS + 1}`} id="hero">
+  <div class="sticky top-0 isolate h-svh overflow-hidden">
+    <div class="pointer-events-none absolute inset-0">
+      <FilmScene client:only="react" sectionId="hero" stillImage={cottageStill.src} />
+    </div>
+    <div class="words pointer-events-none absolute inset-0">
+      <h1 class="absolute inset-x-0 top-[calc(50svh-36vw)] grid text-center text-giant whitespace-nowrap landscape:top-[11svh]">
+        {WORDS.map(({ text }, index) => <span class="word" data-current={index === 0 ? "" : undefined}>{text} </span>)}
+      </h1>
+    </div>
+    <ul class="text-label text-linen">
+      {ROOMS.map(({ name, side }, index) => (
+        <li class:list={["room", `room--${side}`]} style={`--x: var(--room-${index}-x); --y: var(--room-${index}-y); --width: var(--room-${index}-width); --index: ${index}`}>{name}</li>
+      ))}
+    </ul>
+    <div class="phases absolute inset-x-3 bottom-0 flex gap-1" role="group" aria-label="Étapes du film">
+      {PHASES.map(({ name }, index) => <button class="phase" type="button" aria-label={name} aria-current={index === 0 ? "step" : undefined} />)}
+    </div>
   </div>
 </section>
 
+<script>
+  import { glideTo } from "../../scripts/glide-to";
+  import { readScrollProgress } from "../../scripts/scroll-progress";
+  import { FILM_SCREENS, GARDEN_FROM, PHASES, WORDS } from "./film/timeline";
+
+  /** Retour rapide au film quand la page est déjà plus bas. */
+  const RETURN_SECONDS = 0.6;
+  const SECONDS_AT_LEAST = 1.5;
+  const SECONDS_PER_SCREEN = 0.75;
+  const SECONDS_AT_MOST = 8;
+
+  const hero = document.querySelector<HTMLElement>("#hero")!;
+  const words = hero.querySelectorAll(".word");
+  const phases = hero.querySelectorAll(".phase");
+  /** Phase cliquée, active tout de suite, sans attendre la fin du défilement. */
+  let requestedPhase: number | null = null;
+
+  function update(): void {
+    const time = readScrollProgress(hero) * FILM_SCREENS;
+    const currentPhase = requestedPhase ?? PHASES.findLastIndex(({ from }) => time >= from);
+    words.forEach((word, index) => word.toggleAttribute("data-current", time >= WORDS[index]!.from && time < WORDS[index]!.to));
+    phases.forEach((phase, index) => {
+      if (index === currentPhase) phase.setAttribute("aria-current", "step");
+      else phase.removeAttribute("aria-current");
+    });
+    hero.toggleAttribute("data-garden", time > GARDEN_FROM);
+  }
+
+  function releasePhase(): void {
+    requestedPhase = null;
+    update();
+  }
+
+  phases.forEach((phase, index) =>
+    phase.addEventListener("click", () => {
+      const filmEnd = hero.offsetTop + hero.offsetHeight - innerHeight;
+      const top = hero.offsetTop + (PHASES[index]!.rest / FILM_SCREENS) * (filmEnd - hero.offsetTop);
+      const screens = Math.abs(top - Math.min(scrollY, filmEnd)) / innerHeight;
+      const seconds = Math.min(SECONDS_AT_MOST, SECONDS_AT_LEAST + screens * SECONDS_PER_SCREEN);
+      const film = screens > 0 ? [{ top, seconds }] : [];
+      const returnToFilm = scrollY > filmEnd ? [{ top: filmEnd, seconds: RETURN_SECONDS }] : [];
+      glideTo([...returnToFilm, ...film], releasePhase);
+      requestedPhase = index;
+      update();
+    }),
+  );
+  addEventListener("scroll", update, { passive: true });
+  update();
+</script>
+
 <style>
-  /* Assombrit la vidéo sous l'en-tête, au centre et en bas, pour que les textes restent lisibles */
-  .hero::after {
-    --shade: color-mix(in srgb, var(--color-black) 72%, transparent);
+  .hero {
+    height: calc(var(--screens) * 100svh);
+  }
+  .hero[data-still] {
+    height: 100svh;
+  }
+  .hero[data-still] .phases {
+    display: none;
+  }
 
-    content: "";
+  /* Les mots passent devant les câbles. Le jardin les recouvre en montant : ils s'arrêtent à son bord. */
+  .words {
+    clip-path: inset(0 0 calc(var(--garden-edge, 0) * 100%));
+  }
+  /* Ils se relaient au même endroit */
+  .word {
+    grid-area: 1 / 1;
+    /* Le mot arrive net une fois le précédent parti dans le flou */
+    transition:
+      opacity 0.55s 0.2s,
+      filter 0.55s 0.2s;
+  }
+  .word:not([data-current]) {
+    opacity: 0;
+    filter: blur(0.12em);
+    transition-duration: 0.35s;
+    transition-delay: 0s;
+  }
+
+  /* Comme les cotes d'un plan : un trait d'un mur à l'autre, le nom centré dessus */
+  .room {
     position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      radial-gradient(40rem 20rem at center, var(--shade), transparent),
-      linear-gradient(var(--shade), transparent 11rem),
-      linear-gradient(to top, var(--shade), transparent 12rem),
-      color-mix(in srgb, var(--color-black) 18%, transparent);
+    left: var(--x);
+    top: var(--y);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    /* Deux pièces voisines partagent le même repère */
+    width: calc(var(--width) + 1px);
+    white-space: nowrap;
+    text-shadow: 0 0 10px color-mix(in srgb, var(--color-black) 60%, transparent);
+    transition:
+      opacity 0.5s calc(var(--index) * 0.08s),
+      filter 0.5s calc(var(--index) * 0.08s);
+  }
+  .room::after {
+    content: "";
+    align-self: stretch;
+    height: 9px;
+    border-inline: 1px solid;
+    background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+    transition: scale 0.9s calc(var(--index) * 0.08s) var(--ease-out);
+  }
+  .room--above {
+    translate: 0 -100%;
+  }
+  .room--below {
+    flex-direction: column-reverse;
+  }
+  .hero:not([data-rooms]) .room {
+    opacity: 0;
+    filter: blur(0.3em);
+    transition-delay: 0s;
+  }
+  .hero:not([data-rooms]) .room::after {
+    scale: 0 1;
+    transition-delay: 0s;
   }
 
-  /* Les phrases se relaient au même endroit, 3 s chacune */
+  /* Un trait par phase. L'active est noire et monte un peu, comme au survol. */
+  .phase {
+    --bar: color-mix(in srgb, var(--color-black) 24%, transparent);
+
+    flex: 1;
+    padding-block: 1.75rem 0.75rem;
+  }
+  .phase::before {
+    content: "";
+    display: block;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--bar);
+    transition:
+      translate 0.5s var(--ease-out),
+      background-color 0.4s;
+  }
+  .hero[data-garden] .phase {
+    --bar: color-mix(in srgb, var(--color-linen) 60%, transparent);
+  }
+  .phase:is([aria-current], :hover, :focus-visible)::before {
+    translate: 0 -6px;
+  }
+  .phase[aria-current]::before {
+    background: var(--color-black);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    .phrase {
-      grid-area: 1 / 1;
-      animation: relay 9s calc(var(--index) * 3s) infinite backwards;
+    h1 {
+      animation: rise 1.4s var(--ease-out) backwards;
     }
   }
-  @keyframes relay {
-    0%,
-    34%,
-    100% {
+  @keyframes rise {
+    from {
       opacity: 0;
-      filter: blur(6px);
-    }
-    6%,
-    28% {
-      opacity: 1;
-      filter: none;
+      translate: 0 6svh;
     }
   }
 </style>
