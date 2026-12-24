@@ -11,6 +11,10 @@ Fabrication en 7 à 21 jours, installation en 1 à 2 jours, sans équipe de mont
 
 Site actuel : <https://urbanplus.fr/> (Tilda).
 
+Site lié : <https://www.untoitenplus.com/> (WordPress). **Un Toit en Plus**, à Narbonne, est une société distincte, née d'Urban+ et d'une agence immobilière. Elle vend aux particuliers des studios de jardin et des cottages.
+
+**Le contenu du nouveau site reprend les informations de ces deux sites**, réécrites et confirmées par Urban+. Règles de reprise et contradictions relevées : [SEO.md](SEO.md).
+
 ## Objectif de la refonte
 
 Faire du site un outil commercial dont la conversion principale est la **demande de devis**, avec un effet « wow » dès l'arrivée.
@@ -35,11 +39,12 @@ Deux publics, avec chacun son parcours :
 
 ## Décisions prises
 
+- **Le référencement doit être irréprochable** (24 décembre 2026). C'est un objectif à part entière du nouveau site. Plan complet : [SEO.md](SEO.md).
 - **Méthode : le visuel d'abord** (23 décembre 2026). On crée le visuel de chaque section directement dans le site, puis on écrit les textes et le contenu. D'ici là, les textes affichés sont provisoires.
 - **Maintenance** : le site est maintenu par le développeur uniquement. Urban+ ne touche pas au code et le contenu change rarement. → Site statique, pas de CMS ni d'interface d'administration.
 - **Pas de prix affichés.** Tout passe par la demande de devis.
 - **Visuels en placeholders** pour l'instant. Les photos et vidéos définitives seront produites plus tard à partir des vraies photos d'Urban+, retouchées et animées par IA. Règle : l'IA améliore l'environnement (lumière, ciel, mise en scène), jamais le produit lui-même, qui doit rester fidèle à ce que le client recevra.
-- **Photo ou vidéo dans le hero, puis construction du cottage en 3D** (22 décembre 2026, remplace la 3D dans le hero décidée le même jour). Le hero repose sur une photo ou une vidéo tournée en 4K, dont on sert des versions compressées (à confirmer sur maquette). Précision du 23 décembre 2026 : ce sera une vidéo en boucle, générée avec Gemini à partir des vraies photos (`VIDEO_HERO.md`). Une vidéo d'exemple sert de placeholder ; la définitive sera refaite plus tard. La section suivante montre un jardin vide, puis le défilement construit le cottage en 3D, pièce par pièce. Une phrase conclut, dans l'esprit de : « Vous voyez ? Ça ne prendra pas plus de temps pour l'installer chez vous. » Le passage d'une photo à la 3D, vu chez Still Form, n'est pas repris. Base de travail : `prototypes/cottage-nature-3d/`.
+- **Un film 3D dans le hero** (24 décembre 2026, remplace la vidéo). Au défilement : le cottage, le camion, la pose dans le jardin, le plan vu du dessus. Il remplace aussi la section « Construction en 3D ». La vidéo est mise de côté (`VIDEO_HERO.md`).
 - **Style visuel** (22 décembre 2026) : noir et lin pour l'instant, Google Sans, Familjen Grotesk et un peu d'Instrument Serif Italic, en-tête minimal en masque inversé, glassmorphisme réaliste, angles en squircle. Toutes les règles et valeurs sont dans `DIRECTION_ARTISTIQUE.md`.
 - **Logo** : on garde le logo actuel, retracé par nos soins en vectoriel (décidé le 22 décembre 2026). Fichiers dans `docs/identite/logo/`. Dans l'en-tête, « URBAN » est écrit en Familjen Grotesk, en majuscules, avec le plus en haut à droite. La version dessinée « lisible » et ses déclinaisons restent disponibles. Blanc sur fond sombre, noir sur fond clair, jamais coloré.
 - **Technologies de développement** (validées le 22 décembre 2026) :
@@ -59,24 +64,27 @@ Deux publics, avec chacun son parcours :
 
 | Page | Adresse (proposée) | Contenu (proposé) |
 |---|---|---|
-| **Accueil** | `/` | Les sept sections ci-dessous |
+| **Accueil** | `/` | Les six sections ci-dessous |
 | **Pour les campings** | `/campings` | Bénéfices, Campisanit 1 et 2 en détail, Cottage Nature en location, témoignages de campings |
 | **Pour les particuliers** | `/particuliers` | Cottage Nature en détail, usages, terrain et réglementation, témoignages de particuliers |
 | **L'atelier** | `/atelier` | Béziers, l'équipe, la fabrication, les matériaux |
 
 S'y ajoutent les mentions légales, la politique de confidentialité et la page 404. Il n'y a ni page Réalisations (la section « Nos modèles » de l'accueil en tient lieu), ni page par modèle : le détail des produits va dans les pages campings et particuliers.
 
+**Proposé** (24 décembre 2026, à valider) : ajouter trois pages pour le référencement, `/sanitaires-camping`, `/cottage-nature` et `/reglementation`. Cela reviendrait sur « ni page par modèle ». Raisons dans [SEO.md](SEO.md).
+
 ### Sections de l'accueil
+
+**Décidé** (24 décembre 2026) : six sections. Le hero et la construction en 3D n'en font plus qu'une, et « Nos modèles » passe avant « Vivre dedans ».
 
 | | Section | Ce que le visiteur doit se dire | Forme |
 |---|---|---|---|
-| 1 | **Hero** | « C'est beau, je veux le même » | Vidéo ou photo plein écran, titre, bouton devis |
-| 2 | **Construction en 3D** | « C'est aussi simple que ça ? » | Jardin vide, cottage qui se monte, phrase finale |
-| 3 | **Deux entrées** | « C'est fait pour moi » | Deux grandes images : camping, particulier |
+| 1 | **Hero et 3D** | « C'est beau », puis « c'est aussi simple que ça ? » | Un film 3D au défilement, en quatre phases : le cottage, le camion, la pose dans le jardin, le plan vu du dessus |
+| 2 | **Deux entrées** | « C'est fait pour moi » | Le choix entre camping et particulier, en deux grandes images |
+| 3 | **Nos modèles** (`#modeles`) | « Il y a celui qu'il me faut » | Cottage Nature en grand, les deux Campisanit ensuite |
 | 4 | **Vivre dedans** | « Je m'y vois » | Intérieur, terrasse, été et hiver, fiches en verre |
-| 5 | **Nos modèles** (`#modeles`) | « Il y a celui qu'il me faut » | Cottage Nature en grand, les deux Campisanit ensuite |
-| 6 | **Témoignages** | « D'autres l'ont fait » | Avis de clients, avec une photo de leur projet livré |
-| 7 | **Devis** (`#devis`) | « Je me lance » | Une phrase, le formulaire, deux ou trois questions fréquentes |
+| 5 | **Témoignages** | « D'autres l'ont fait » | Avis de clients, avec une photo de leur projet livré |
+| 6 | **Devis** (`#devis`) | « Je me lance » | Une phrase, le formulaire, deux ou trois questions fréquentes |
 
 Le devis est une ancre de l'accueil, pas une page. Les témoignages viennent de vrais clients, avec leur accord.
 
@@ -96,7 +104,7 @@ Le logo ramène à l'accueil. Proposé en plus, en petit : téléphone et e-mail
 
 ### Redirections à la mise en ligne (proposé)
 
-`/campisanit1` et `/campisanit2` vers `/campings`, `/info` vers `/atelier`.
+`/campisanit1` et `/campisanit2` vers `/campings`, `/info` vers `/atelier`. Si la page Sanitaires est validée, les deux premières iront vers `/sanitaires-camping`.
 
 ## Pages du site actuel
 
@@ -121,6 +129,7 @@ Le Cottage Nature n'a pas de page. Les mêmes trois pages existent aussi en doub
 
 ## À confirmer avec Urban+
 
+- **Le statut et la surface du Cottage Nature : mobil-home ou construction ?** Un mobil-home ne s'installe pas dans un jardin privé, alors que le hero le montre. Voir [SEO.md](SEO.md), point 2.
 - L'adresse e-mail de contact à garder.
 - La durée d'installation à afficher (1 jour ou 1–2 jours).
 - Les dimensions et équipements du Cottage Nature.

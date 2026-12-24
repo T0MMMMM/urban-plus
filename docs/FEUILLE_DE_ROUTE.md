@@ -9,13 +9,13 @@ On coche une étape de la vue d'ensemble quand toutes ses cases sont cochées. L
 - [x] 1. Cadrage
 - [ ] 2. Informations à obtenir d'Urban+ _(à lancer maintenant, en parallèle du reste)_
 - [ ] 3. Choix techniques _(développement validé)_
-- [ ] 4. Identité visuelle sombre _(bases choisies)_ **← en cours**
-- [ ] 5. Hero et section 3D _(prototype fait)_
-- [ ] 6. Pages du site
+- [ ] 4. Identité visuelle _(bases choisies, complétée au fil des sections)_
+- [ ] 5. Hero et 3D, en une seule section _(construit, reste à tester sur téléphone et à caler sur les vraies dimensions)_
+- [ ] 6. Pages du site **← en cours : « Deux entrées », puis « Nos modèles »**
 - [ ] 7. Textes et visuels définitifs
 - [ ] 8. Demande de devis
 - [ ] 9. Animations, mobile et performances
-- [ ] 10. SEO
+- [ ] 10. SEO _(plan écrit, à valider par le développeur)_
 - [ ] 11. Analytics
 - [ ] 12. Mise en ligne
 - [ ] 13. Suivi après lancement
@@ -24,7 +24,7 @@ On coche une étape de la vue d'ensemble quand toutes ses cases sont cochées. L
 
 - [x] Analyser le site actuel et ses problèmes
 - [x] Définir les publics, le message et la structure du site
-- [x] Décider de la place de la 3D : construction du cottage au défilement, après un hero en photo ou vidéo
+- [x] Décider de la place de la 3D : dans le hero
 
 ## 2. Informations à obtenir d'Urban+
 
@@ -32,7 +32,8 @@ Sans ces réponses, les étapes 7, 8, 10 et 12 resteront bloquées.
 
 - [ ] Dimensions et équipements réels du Cottage Nature
 - [ ] Dimensions et équipements du Campisanit 1
-- [ ] Durée d'installation à afficher : 1 jour ou 1 à 2 jours
+- [ ] Durée d'installation à afficher : 1 jour ou 1 à 2 jours. **Le hero annonce « en 24 heures » : à confirmer avant la mise en ligne**
+- [ ] **Statut du Cottage Nature : mobil-home ou construction, et sa surface.** Le hero et la page Particuliers en dépendent ([SEO.md](SEO.md), point 2)
 - [ ] Affirmations réglementaires validées (« sans permis », « sans fondation »)
 - [ ] Adresse e-mail et téléphone de contact, et personne qui reçoit les devis
 - [ ] Photos et vidéos des produits, de l'atelier et des poses
@@ -52,7 +53,7 @@ Sans ces réponses, les étapes 7, 8, 10 et 12 resteront bloquées.
 - [ ] Outil d'analytics
 - [ ] Choix consignés dans `PROJET.md`
 
-## 4. Identité visuelle sombre
+## 4. Identité visuelle
 
 Règles : [DIRECTION_ARTISTIQUE.md](DIRECTION_ARTISTIQUE.md). Code : `site/src/styles/`.
 
@@ -68,22 +69,22 @@ Règles : [DIRECTION_ARTISTIQUE.md](DIRECTION_ARTISTIQUE.md). Code : `site/src/s
 - [ ] Utiliser les cotes d'architecte (dimensions du cottage)
 - [x] Définir les pages et les sections de l'accueil
 - [x] Contenu du menu
-- [ ] Ouverture du menu au survol
+- [x] Menu construit : vitre dépolie en plein écran, ouverte au clic
 - [ ] Composants : boutons, cartes, navigation, formulaires
 - [ ] Langage d'animation : rythme, transitions, réactions au survol et au toucher
 - [ ] Maquette de l'accueil validée, mobile puis ordinateur
 
-## 5. Hero et section 3D
+## 5. Hero et 3D
 
 - [x] Écrire le plan et les prompts de la vidéo du hero ([VIDEO_HERO.md](VIDEO_HERO.md))
 - [x] Brouillon animé du trajet, avec le modèle 3D
 - [x] Vidéo d'exemple montée en boucle, utilisée comme placeholder
-- [ ] Refaire la vidéo définitive, fidèle au vrai cottage, version large puis verticale _(plus tard, avant la mise en ligne)_
-- [ ] Prototyper la construction au défilement : jardin vide, cottage pièce par pièce, phrase finale
-- [ ] Choisir les étapes de la section 3D et leurs textes
+- [x] Choisir les mots du hero : « Un cottage / chez vous / en 24 heures »
+- [ ] Caler le modèle 3D sur les vraies dimensions
+- [ ] Décider si une vidéo sert plus bas dans la page
+- [x] Construire le film du hero dans le site : cottage, camion, jardin, plan vu du dessus
+- [x] Choisir les étapes de la section 3D et leurs textes
 - [x] Prototype : modèle du Cottage Nature, vue éclatée, jour et nuit, réglages
-- [ ] Choisir les interactions gardées et leur mise en scène
-- [ ] Appliquer l'interface sombre
 - [ ] Corriger le modèle avec les vraies dimensions, puis le faire valider par Urban+
 - [ ] Rendre la végétation plus réaliste
 - [ ] Tester sur de vrais téléphones, iPhone et Android de milieu de gamme
@@ -94,11 +95,10 @@ Règles : [DIRECTION_ARTISTIQUE.md](DIRECTION_ARTISTIQUE.md). Code : `site/src/s
 - [x] Projet Astro créé dans `site/`, avec la direction artistique dans le code
 - [ ] Base commune : en-tête et menu faits ; restent le pied de page et les transitions
 - [ ] Accueil
-  - [ ] Hero
-  - [ ] Construction en 3D
-  - [ ] Deux entrées : camping, particulier
+  - [x] Hero et 3D, en une seule section
+  - [ ] Deux entrées : choix entre camping et particulier **← prochaine**
+  - [ ] Nos modèles **← ensuite**
   - [ ] Vivre dedans
-  - [ ] Nos modèles
   - [ ] Témoignages
   - [ ] Devis et questions fréquentes
 - [ ] Pour les campings
@@ -139,6 +139,12 @@ Règles : [DIRECTION_ARTISTIQUE.md](DIRECTION_ARTISTIQUE.md). Code : `site/src/s
 
 ## 10. SEO
 
+Plan détaillé : [SEO.md](SEO.md).
+
+- [x] Audit des deux sites sources et plan SEO
+- [ ] **Plan SEO relu et validé par le développeur**
+- [ ] Liste des pages validée, avec ou sans les trois pages proposées
+- [ ] Contradictions entre les deux sites tranchées avec Urban+
 - [ ] Recherche des mots-clés : campings, sanitaires mobiles, cottage bois, secteur de Béziers
 - [ ] Un sujet principal, un titre et une description par page
 - [ ] Contenu essentiel lisible dans le HTML, sans dépendre de la 3D

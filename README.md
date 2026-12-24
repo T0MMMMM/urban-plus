@@ -7,7 +7,8 @@ Le code du site est dans [`site/`](site/README.md), les règles de développemen
 - [Description du projet et décisions](docs/PROJET.md)
 - [Feuille de route](docs/FEUILLE_DE_ROUTE.md)
 - [Direction artistique](docs/DIRECTION_ARTISTIQUE.md)
-- [Vidéo du hero](docs/VIDEO_HERO.md)
+- [Plan SEO](docs/SEO.md), à valider
+- [Vidéo du hero, mise de côté](docs/VIDEO_HERO.md)
 - [Sites de référence](docs/REFERENCES.md)
 - [État actuel et tâche suivante](docs/CURRENT_STATE.md)
 - [Règles de développement et règles pour les IA](AGENTS.md)

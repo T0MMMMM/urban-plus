@@ -1,6 +1,6 @@
 # Vidéo du hero
 
-_Troisième version, 23 décembre 2026._ **La V1 montée est un exemple**, pour voir ce qu'on peut obtenir. La vidéo définitive sera refaite plus tard : ne pas publier la V1. Images et vidéo générées avec Gemini, à partir des vraies photos du Cottage Nature.
+_Troisième version, 23 décembre 2026._ **Mise de côté le 24 décembre 2026** : le hero montre la maquette 3D. Une vidéo pourrait servir plus bas, dans « Vivre dedans » (à décider). **La V1 montée est un exemple** : ne pas la publier. Images et vidéo générées avec Gemini, à partir des vraies photos du Cottage Nature.
 
 Les fichiers cités dans `prototypes/` existent seulement en local, pas sur GitHub.
 

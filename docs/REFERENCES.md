@@ -83,7 +83,7 @@ Troisième série, partie de la piste B : texte petit, vidéo en plein écran, e
 
 ## Menus
 
-Relevés le 23 décembre 2026. Cinq pistes à comparer dans `prototypes/menu-pistes/` (en local). **Retenue : 2. Moitié**, construite dans `site/` sans les images : le site reste visible à gauche.
+Relevés le 23 décembre 2026. Cinq pistes à comparer dans `prototypes/menu-pistes/` (en local). La 2 a été retenue, puis remplacée le 24 décembre (voir plus bas).
 
 | Piste | Principe | Inspiration |
 |---|---|---|
@@ -92,6 +92,70 @@ Relevés le 23 décembre 2026. Cinq pistes à comparer dans `prototypes/menu-pis
 | 3. Baie | La page coulisse comme une baie vitrée et découvre le jardin, avec les liens | Idée propre au projet |
 | 4. Verre | Un panneau de verre sort du bouton | [Belgrade Arbor](https://belgradearbor.rs/en) |
 | 5. Quatre carrés | Le picto grandit et devient quatre images, « Devis » au centre | Idée propre au projet ; images dans le menu vues chez [Dwell](https://dwell.au/) et [Lightship](https://www.lightshiprv.com/) |
+
+Le 24 décembre 2026, le hero passe sur fond lin : le panneau lin ne s'y détache plus. Cinq pistes à comparer sur fond lin et noir, dans `prototypes/menu-pistes/fonds.html?piste=1` à `5` (en local). **Aucune n'est retenue.**
+
+| Piste | Principe |
+|---|---|
+| 1. Contraste | Le même panneau, toujours de la couleur opposée à la section |
+| 2. Fenêtre | Le même panneau, avec une photo du jardin |
+| 3. Bardage | Des lames de bois glissent l'une après l'autre |
+| 4. Verre | Une plaque de verre sombre qui flotte à droite |
+| 5. Bloc | Un petit panneau sort du bouton, de la couleur opposée à la section |
+
+Nouvelle série le même jour, demandée par le développeur : des textes seuls qui arrivent de la droite, et du verre. À comparer dans `prototypes/menu-pistes/verre.html?piste=1` à `8` (en local, ordinateur seulement). **Retenue : 8. Givre**, construite dans `site/` avec un seul verre, identique sur toutes les sections.
+
+| Piste | Principe |
+|---|---|
+| 1. Ligne | Sans fond. Les liens se rangent dans l'en-tête, entre le logo et « FERMER » |
+| 2. Marge | Sans fond. Les liens s'alignent à droite sous « FERMER », le mot géant s'efface |
+| 3. Côte à côte | Sans fond. La page se réduit à gauche, les liens prennent la place |
+| 4. Géant | Sans fond. La page s'efface, cinq lignes remplissent l'écran |
+| 5. Bandeau | Une barre de verre traverse la page devant le cottage |
+| 6. Pastilles | Une plaque de verre par lien, sous « FERMER » |
+| 7. Plaque | Une vitre au centre de l'écran |
+| 8. Givre | Toute la page passe derrière une vitre dépolie |
+
+## Section Construction en 3D
+
+Le 24 décembre 2026, cinq pistes à comparer dans `prototypes/cottage-nature-3d/construction.html?piste=1` à `5` (en local, configuration `cottage-nature-3d`). Textes provisoires.
+
+| Piste | Principe | Fond |
+|---|---|---|
+| 1. Un jour au jardin | Un jardin vide, le cottage se monte pièce par pièce, du matin à la nuit | Jardin |
+| 2. La pose | Le cottage descend du ciel, déjà fini, et se pose sur ses plots | Jardin |
+| 3. Le plan se lève | Un plan d'architecte se dessine, prend du relief, puis devient réel | Lin |
+| 4. La maquette | Le modèle s'ouvre et se referme devant des mots géants | Lin |
+| 5. De l'atelier au jardin | Le cottage reste au centre, les trois décors défilent derrière lui | Noir, puis jardin |
+
+**La piste 4 est retenue pour le hero**, à la place de la vidéo, et construite dans `site/`. La section Construction n'existe plus : elle fait partie du hero, voir ci-dessous.
+
+### La suite du hero, en une seule section
+
+Le 24 décembre 2026, demandé par le développeur : la 3D continue **dans la même section**, sans coupure, à partir de la dernière image du hero (baies ouvertes, « en 24 heures »). Le cottage ne quitte jamais l'écran et la caméra garde son élan. Cinq suites à comparer dans `prototypes/cottage-nature-3d/suite.html?suite=1` à `5` (en local, configuration `cottage-nature-3d`). Textes provisoires.
+
+| Suite | Principe | Fond |
+|---|---|---|
+| 1. On entre | La caméra passe la baie ouverte, traverse le séjour et finit dans la chambre | Lin, puis intérieur |
+| 2. La journée | 15 h, 19 h, 23 h : le soir tombe, les lampes s'allument | Lin, puis noir comme la section suivante |
+| 3. Le jardin pousse | La pelouse s'étend, les arbres sortent de terre, la maquette devient un lieu | Lin, puis jardin |
+| 4. Vu d'en haut | Le toit se soulève, la caméra monte jusqu'au plan meublé et légendé | Lin |
+| 5. Le voyage | Le module part en camion, traverse un paysage de maquette et se pose | Lin |
+
+**Retenu par le développeur** : un mélange des suites 3, 4 et 5, en un seul film de quatre phases qui commence dès le hero. Prototype : `prototypes/cottage-nature-3d/film.html` (en local).
+
+| Phase | Ce qui se passe | Mot derrière |
+|---|---|---|
+| 1. La construction | Les murs puis le toit s'assemblent en 2 s, dès l'arrivée sur la page | Un cottage |
+| 2. La route | La grue soulève le module, le camion recule dessous et l'emporte. Pas de décor autour, seulement les traits de la route | chez vous |
+| 3. La pose | Le jardin pousse, la grue descend le module sur ses plots au bout de ses câbles, puis la terrasse et la pergola arrivent | en 24 heures |
+| 4. Vu d'en haut | Le toit se soulève, la caméra monte jusqu'au plan, avec le nom des pièces | Aucun |
+
+**Construit dans le site** le 24 décembre 2026, avec deux changements : le cottage a sa terrasse dès la première image, et les câbles l'emportent jusqu'au jardin, qui ne pousse plus. Règles à jour dans `DIRECTION_ARTISTIQUE.md`.
+
+Textes du hero : cinq versions comparées en local. **Retenu** : « Un cottage / chez vous / en 24 heures », proposé par le développeur. Le délai est à confirmer avec Urban+.
+
+À trancher : le cottage est livré assemblé. Le monter pièce par pièce dans le jardin (piste 1) peut laisser croire à un chantier. À confirmer avec Urban+ : la livraison par grue (piste 2) ou par camion (piste 5).
 
 ## Polices
 
